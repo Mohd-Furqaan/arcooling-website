@@ -877,6 +877,55 @@
         transition-duration: .01ms !important;
       }
     }
+  
+    /* Floating WhatsApp contact widget */
+    .whatsapp-float {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 2000;
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      padding: 13px 18px 13px 14px;
+      border-radius: 999px;
+      background: #25D366;
+      color: #fff;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, .24);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.2;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .whatsapp-float:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .3);
+    }
+
+    .whatsapp-float:focus-visible {
+      outline: 3px solid #101b2b;
+      outline-offset: 4px;
+    }
+
+    .whatsapp-float svg {
+      width: 27px;
+      height: 27px;
+      flex: 0 0 27px;
+      fill: currentColor;
+    }
+
+    @media (max-width: 700px) {
+      .whatsapp-float {
+        right: 16px;
+        bottom: 16px;
+        padding: 13px;
+      }
+      .whatsapp-float-label {
+        display: none;
+      }
+    }
+
   </style>
 </head>
 
@@ -1267,6 +1316,20 @@
     </section>
 
   </main>
+
+
+  <!-- FLOATING WHATSAPP WIDGET -->
+  <a
+    class="whatsapp-float"
+    href="https://wa.me/919182337044?text=Hello%20AR%20Cooling%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20AC%20services."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with AR Cooling Solutions on WhatsApp">
+    <svg viewBox="0 0 32 32" role="img" aria-hidden="true">
+      <path d="M16.02 3C8.86 3 3.04 8.77 3.04 15.88c0 2.28.6 4.51 1.74 6.48L3 29l6.83-1.78a13.1 13.1 0 0 0 6.18 1.55h.01c7.15 0 12.97-5.78 12.98-12.88A12.78 12.78 0 0 0 25.2 6.75 12.95 12.95 0 0 0 16.02 3zm0 23.59h-.01a10.9 10.9 0 0 1-5.55-1.51l-.4-.24-4.05 1.05 1.08-3.92-.26-.41a10.67 10.67 0 0 1-1.66-5.68c0-5.96 4.88-10.81 10.87-10.81 2.9 0 5.63 1.12 7.68 3.16a10.72 10.72 0 0 1 3.18 7.65c0 5.96-4.88 10.81-10.88 10.81zm5.97-8.1c-.33-.16-1.95-.96-2.25-1.07-.3-.11-.52-.16-.74.16-.22.32-.85 1.07-1.04 1.29-.19.22-.38.24-.71.08-.33-.16-1.39-.51-2.65-1.63-.98-.87-1.64-1.94-1.83-2.27-.19-.32-.02-.5.14-.66.15-.14.33-.38.49-.57.16-.19.22-.32.33-.54.11-.22.06-.4-.03-.57-.08-.16-.74-1.77-1.02-2.43-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.4-.3.32-1.14 1.1-1.14 2.68s1.17 3.11 1.33 3.33c.16.22 2.3 3.49 5.57 4.89.78.33 1.39.53 1.87.68.79.25 1.51.21 2.08.13.63-.09 1.95-.8 2.22-1.58.27-.78.27-1.45.19-1.58-.08-.14-.3-.22-.63-.38z"/>
+    </svg>
+    <span class="whatsapp-float-label">Chat with us</span>
+  </a>
 
   <!-- FOOTER -->
   <footer>
