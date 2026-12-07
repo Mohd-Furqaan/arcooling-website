@@ -1498,8 +1498,32 @@
               <option>Annual Maintenance Contracts</option>
               <option>HVAC Upgrades &amp; Retrofit</option>
             </select>
+            <label for="acType">AC type</label>
+            <select id="acType" name="acType" required>
+              <option value="" disabled selected>Choose your AC type</option>
+              <option>Split AC</option>
+              <option>Window AC</option>
+              <option>Inverter Split AC</option>
+              <option>Cassette AC</option>
+              <option>Ducted / Concealed AC</option>
+              <option>Central HVAC</option>
+              <option>VRF / VRV System</option>
+              <option>Chiller / Commercial System</option>
+              <option>Not sure</option>
+            </select>
             <label for="customerArea">Your area in Hyderabad</label>
             <input id="customerArea" name="area" type="text" placeholder="e.g. Kukatpally" required>
+            <label for="preferredDate">Preferred service date</label>
+            <input id="preferredDate" name="date" type="date" required>
+            <label for="preferredTime">Preferred time</label>
+            <select id="preferredTime" name="time" required>
+              <option value="" disabled selected>Choose a time slot</option>
+              <option>9:00 AM – 11:00 AM</option>
+              <option>11:00 AM – 1:00 PM</option>
+              <option>1:00 PM – 3:00 PM</option>
+              <option>3:00 PM – 5:00 PM</option>
+              <option>5:00 PM – 7:00 PM</option>
+            </select>
             <label for="customerMessage">Additional details (optional)</label>
             <textarea id="customerMessage" name="message" rows="3" placeholder="Tell us briefly about your AC requirement"></textarea>
             <button type="submit" class="btn btn-gold">CONTINUE TO WHATSAPP ↗</button>
@@ -1595,6 +1619,11 @@
     document.getElementById("year").textContent = new Date().getFullYear();
 
     const enquiryForm = document.getElementById("serviceEnquiryForm");
+    const preferredDate = document.getElementById("preferredDate");
+    const today = new Date();
+    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    preferredDate.min = localToday;
+
     enquiryForm.addEventListener("submit", (event) => {
       event.preventDefault();
       if (!enquiryForm.reportValidity()) return;
@@ -1604,7 +1633,10 @@
         "Name: " + data.get("name"),
         "Phone: " + data.get("phone"),
         "Service: " + data.get("service"),
+        "AC type: " + data.get("acType"),
         "Area: " + data.get("area"),
+        "Preferred date: " + data.get("date"),
+        "Preferred time: " + data.get("time"),
         "Details: " + (data.get("message") || "Not provided")
       ].join("\n");
       window.open("https://wa.me/919182337044?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
