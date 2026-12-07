@@ -312,6 +312,32 @@
       font-size: 12px;
     }
 
+    /* AC brand enquiry */
+    .brand-support {
+      padding: 55px 0;
+      background: #f7f5f0;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-support-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+    .brand-support h2 {
+      color: var(--navy);
+      font-size: clamp(25px, 3vw, 34px);
+      margin-bottom: 10px;
+    }
+    .brand-support p {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 700px;
+    }
+    @media (max-width: 700px) {
+      .brand-support-inner { align-items: flex-start; flex-direction: column; }
+    }
+
     /* About */
 
     .about {
@@ -1087,6 +1113,7 @@
         <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#services">Services</a></li>
+        <li><a href="#brands">AC Brands</a></li>
         <li><a href="#gallery">Gallery</a></li>
         <li><a href="#areas">Service Areas</a></li>
         <li><a href="#solutions">Solutions</a></li>
@@ -1145,6 +1172,18 @@
           <strong>10+ Years Experience</strong>
           <span>Hands-on AC & HVAC expertise</span>
         </div>
+      </div>
+    </section>
+
+    <!-- AC BRAND ENQUIRIES -->
+    <section class="brand-support" id="brands">
+      <div class="container brand-support-inner">
+        <div>
+          <div class="eyebrow">AC Brands & Models</div>
+          <h2>Need Help With Your AC Brand?</h2>
+          <p>Every AC model can have different service requirements. Share your brand, model (if available) and the issue you are facing. Our team can discuss the suitable service and confirm availability.</p>
+        </div>
+        <a href="#contact" class="btn btn-gold">ASK ABOUT YOUR AC ↗</a>
       </div>
     </section>
 
@@ -1545,6 +1584,7 @@
           <details><summary>Do you provide home and office AC services?</summary><p>Yes. You can enquire about service for apartments, independent homes, shops and office spaces across Telangana, subject to location and scheduling confirmation.</p></details>
           <details><summary>How can I request an AC service?</summary><p>Use the enquiry form or WhatsApp button on this website. Share your location and the service you need so the team can respond.</p></details>
           <details><summary>How do I get a service estimate?</summary><p>Contact the team with your AC type, issue and location. Any estimate or visit details can be discussed directly before work begins.</p></details>
+          <details><summary>Do you service my AC brand and model?</summary><p>Share your AC brand, model (if available), unit type and the issue you are facing. Our team can confirm whether the required service is available for your unit.</p></details>
         </div>
       </div>
     </section>
