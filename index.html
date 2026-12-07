@@ -438,6 +438,51 @@
       margin-top: 16px;
     }
 
+    /* Project gallery */
+    .gallery {
+      padding: 105px 0;
+      background: #fff;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .gallery-card {
+      position: relative;
+      min-height: 250px;
+      overflow: hidden;
+      background: var(--navy);
+    }
+    .gallery-card img {
+      height: 100%;
+      min-height: 250px;
+      position: absolute;
+      inset: 0;
+      transition: transform .45s ease;
+    }
+    .gallery-card:hover img { transform: scale(1.06); }
+    .gallery-card::after {
+      content: "";
+      position: absolute;
+      inset: 35% 0 0;
+      background: linear-gradient(transparent, rgba(10,20,33,.88));
+    }
+    .gallery-caption {
+      position: absolute;
+      z-index: 1;
+      left: 20px;
+      right: 20px;
+      bottom: 18px;
+      color: #fff;
+      font: 700 15px "Manrope", sans-serif;
+    }
+    .gallery-note {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
     /* Residential and commercial */
 
     .solutions {
@@ -979,6 +1024,7 @@
         <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
         <li><a href="#solutions">Solutions</a></li>
         <li><a href="#faq">FAQs</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -1280,6 +1326,36 @@
             </div>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery" id="gallery">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Our Work</div>
+          <h2>Cooling Solutions for Every Space</h2>
+          <p>Explore examples of residential air conditioning, commercial cooling and HVAC service work.</p>
+        </div>
+        <div class="gallery-grid">
+          <article class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=800&q=85" alt="Air conditioning installation work" loading="lazy">
+            <div class="gallery-caption">AC Installation</div>
+          </article>
+          <article class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=800&q=85" alt="Technician carrying out maintenance work" loading="lazy">
+            <div class="gallery-caption">Maintenance & Servicing</div>
+          </article>
+          <article class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=85" alt="Modern commercial office interior" loading="lazy">
+            <div class="gallery-caption">Commercial HVAC</div>
+          </article>
+          <article class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=85" alt="HVAC technical service work" loading="lazy">
+            <div class="gallery-caption">Technical Service</div>
+          </article>
+        </div>
+        <p class="gallery-note">These are illustrative photos. We can replace them with your own completed-work photos whenever you share them.</p>
       </div>
     </section>
 
