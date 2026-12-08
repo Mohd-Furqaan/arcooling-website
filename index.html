@@ -13,7 +13,6 @@
   <meta name="twitter:title" content="AR Cooling Solutions | AC & HVAC Services">
   <meta name="twitter:description" content="AC installation, repair, cleaning and HVAC service enquiries for homes and businesses in Hyderabad and Telangana.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="apple-touch-icon" href="favicon.svg">
   <title>AC & HVAC Services in Hyderabad, Telangana | AR Cooling Solutions</title>
   <link rel="canonical" href="https://arcoolingsol.shop/">
 
@@ -1920,6 +1919,7 @@
     menuToggle.addEventListener("click", () => {
       const isOpen = navLinks.classList.toggle("open");
       menuToggle.setAttribute("aria-expanded", isOpen);
+      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
       menuToggle.textContent = isOpen ? "×" : "☰";
     });
 
@@ -1954,8 +1954,8 @@
       event.preventDefault();
       if (!enquiryForm.reportValidity()) return;
       const data = new FormData(enquiryForm);
-      const phoneDigits = String(data.get("phone") || "").replace(/\\D/g, "");
-      const validIndianMobile = /^[6-9]\\d{9}$/.test(phoneDigits) || /^91[6-9]\\d{9}$/.test(phoneDigits);
+      const phoneDigits = String(data.get("phone") || "").replace(/\D/g, "");
+      const validIndianMobile = /^[6-9]\d{9}$/.test(phoneDigits) || /^91[6-9]\d{9}$/.test(phoneDigits);
       if (!validIndianMobile) {
         document.getElementById("customerPhone").setCustomValidity("Please enter a valid 10-digit Indian mobile number, optionally with country code 91.");
         document.getElementById("customerPhone").reportValidity();
